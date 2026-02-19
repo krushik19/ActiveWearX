@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 10rem;">
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 5rem; align-items: center;">
+        <div class="reveal">
+            <div class="product-image glass"
+                style="border-radius: 30px; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--glass-border);">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="product-category" style="margin-bottom: 1rem; font-size: 1rem;">{{ product.category.name }}
+            </div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">{{ product.name }}</h1>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                <div class="product-price" style="font-size: 2rem; color: var(--accent);">${{
+                    "%.2f"|format(product.price) }}</div>
+                <div
+                    style="color: var(--text-muted); padding: 0.2rem 0.8rem; background: var(--glass); border-radius: 5px;">
+                    {{ product.stock_quantity }} in stock</div>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem; line-height: 1.8;">
+                {{ product.description }}
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem;">
+                <div>
+                    <h4 style="margin-bottom: 0.8rem;">Select Size</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        {% for size in ['S', 'M', 'L', 'XL'] %}
+                        <div class="size-box glass"
+                            style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer; border: 1px solid var(--glass-border); transition: var(--transition);">
+                            {{ size }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1.5rem;">
+                <button class="btn btn-primary" style="flex: 1; padding: 1.2rem;">Add to Cart</button>
+                <button class="btn btn-outline"
+                    style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                    <i data-lucide="heart"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personalized Recommendations Section -->
+<section class="section">
+    <div class="section-title reveal">
+        <h2>Recommended for You</h2>
+        <p style="color: var(--text-muted);">Based on your browsing activity and performance profile</p>
+    </div>
+
+    <div class="product-grid">
+        {% for rec in recommendations %}
+        <div class="product-card reveal">
+            <a href="{{ url_for('product_detail', product_id=rec.id) }}" style="text-decoration: none; color: inherit;">
+                <div class="product-image">
+                    <img src="{{ rec.image_url }}" alt="{{ rec.name }}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{ rec.category.name }}</div>
+                    <h3 class="product-name">{{ rec.name }}</h3>
+                    <div class="product-price">${{ "%.2f"|format(rec.price) }}</div>
+                </div>
+            </a>
+            <div class="add-to-cart">
+                <i data-lucide="plus"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    .size-box:hover,
+    .size-box.active {
+        border-color: var(--primary-light);
+        background: var(--primary);
+        color: white;
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.size-box').forEach(box => {
+        box.addEventListener('click', () => {
+            document.querySelectorAll('.size-box').forEach(b => b.classList.remove('active'));
+            box.classList.add('active');
+        });
+    });
+</script>
+{% endblock %}

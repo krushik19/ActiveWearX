@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActiveWearX | Innovating Sportswear</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Animation Lib -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="{{ url_for('index') }}" class="logo">ActiveWearX</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('products') }}">Shop</a></li>
+            <li><a href="{{ url_for('performance') }}">Performance</a></li>
+            <li><a href="{{ url_for('sustainability') }}">Sustainability</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if current_user.is_authenticated %}
+            <span style="font-size: 0.9rem; color: var(--text-muted); margin-right: 0.5rem;">Hi, {{
+                current_user.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline"
+                style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline" style="padding: 0.5rem 1.2rem;">Login</a>
+            {% endif %}
+            <a href="{{ url_for('cart') }}" id="cart-btn"
+                style="color: white; position: relative; text-decoration: none;">
+                <i data-lucide="shopping-cart"></i>
+                <span id="cart-count"
+                    style="position: absolute; top: -10px; right: -10px; background: var(--primary); color: white; font-size: 0.7rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">0</span>
+            </a>
+            <i data-lucide="search" id="search-btn" style="cursor: pointer;"></i>
+        </div>
+    </nav>
+
+    <script>
+        async function updateCartCount() {
+            const res = await fetch('/api/cart-count');
+            const data = await res.json();
+            const badge = document.getElementById('cart-count');
+            badge.innerText = data.count;
+            badge.style.display = data.count > 0 ? 'flex' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="glass"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(20px);">
+        <button id="close-search"
+            style="position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: white; cursor: pointer;">
+            <i data-lucide="x" style="width: 32px; height: 32px;"></i>
+        </button>
+        <div style="width: 100%; max-width: 600px; padding: 0 2rem; text-align: center;">
+            <h2 style="margin-bottom: 2rem;">Search ActiveWearX</h2>
+            <form action="{{ url_for('products') }}" method="GET" style="display: flex; gap: 1rem;">
+                <input type="text" name="search" placeholder="Search for gear, categories..." class="glass"
+                    style="flex: 1; padding: 1.2rem; border-radius: 15px; border: 1px solid var(--primary-light); color: white; font-size: 1.1rem; background: rgba(255,255,255,0.05);">
+                <button type="submit" class="btn btn-primary" style="padding: 0 2rem;">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="logo footer-logo">ActiveWearX</div>
+                <p style="color: var(--text-muted);">Redefining athletic performance through innovation and sustainable
+                    design.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('products') }}">All Products</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Get exclusive offers and
+                    news.</p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="email" placeholder="Email address" class="glass"
+                        style="padding: 0.6rem; border-radius: 8px; border: 1px solid var(--glass-border); color: white; flex: 1;">
+                    <button class="btn btn-primary" style="padding: 0.6rem 1.2rem;">Join</button>
+                </div>
+            </div>
+        </div>
+        <p
+            style="color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+            &copy; 2026 ActiveWearX. Designed for peak performance.
+        </p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animations
+        ScrollReveal().reveal('.reveal', {
+            delay: 200,
+            distance: '50px',
+            origin: 'bottom',
+            duration: 1000,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)'
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="reveal">Elevate Your <span class="highlight">Performance</span></h1>
+        <p class="reveal">Experience the future of sportswear. Engineering-driven designs for athletes who refuse to
+            settle for anything less than extraordinary.</p>
+        <div class="reveal" style="display: flex; gap: 1.5rem; justify-content: center;">
+            <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Collection</a>
+            <a href="#" class="btn btn-outline">Watch Story</a>
+        </div>
+    </div>
+    <!-- Visual background element -->
+    <div
+        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80vw; height: 80vh; background: radial-gradient(circle, rgba(79, 70, 229, 0.05) 0%, transparent 70%); z-index: -1;">
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title reveal">
+        <h2>Unleash the Power</h2>
+        <p style="color: var(--text-muted);">Explore our featured high-performance gear</p>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card reveal">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                style="text-decoration: none; color: inherit;">
+                <div class="product-image">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{ product.category.name }}</div>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
+                </div>
+            </a>
+            <div class="add-to-cart">
+                <i data-lucide="plus"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section glass"
+    style="margin: 0 5%; border-radius: 40px; text-align: center; border: 1px solid var(--glass-border);">
+    <div class="reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">The ActiveWearX Technology</h2>
+        <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto 3rem;">Our proprietary VaporStrike™ fabric
+            technology provides 40% more breathability than standard athletic wear, keeping you cool during the most
+            intense sessions.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+            <div>
+                <i data-lucide="zap" style="color: var(--accent); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                <h3>Ultra Lightweight</h3>
+            </div>
+            <div>
+                <i data-lucide="wind" style="color: var(--accent); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                <h3>Thermoregulation</h3>
+            </div>
+            <div>
+                <i data-lucide="refresh-cw"
+                    style="color: var(--accent); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                <h3>Sustainable Fibers</h3>
+            </div>
+            <div>
+                <i data-lucide="shield-check"
+                    style="color: var(--accent); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                <h3>Maximum Durability</h3>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

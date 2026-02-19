@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="min-height: 80vh; padding: 10rem 5% 5rem;">
+    <div class="glass reveal"
+        style="max-width: 450px; width: 100%; margin: 0 auto; padding: 3rem; border-radius: 30px;">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Welcome Back</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem;">Sign in to your ActiveWearX
+            account</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+            style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 0.8rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center; font-size: 0.9rem;">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" class="glass" required
+                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); color: white; background: transparent;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Password</label>
+                <input type="password" name="password" placeholder="••••••••" class="glass" required
+                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); color: white; background: transparent;">
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; padding: 1rem; margin-bottom: 1.5rem;">Sign In</button>
+
+            <div style="text-align: center; font-size: 0.9rem;">
+                <span style="color: var(--text-muted);">Don't have an account?</span>
+                <a href="{{ url_for('register') }}"
+                    style="color: var(--primary-light); text-decoration: none; font-weight: 600;">Join Now</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

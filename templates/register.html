@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="height: auto; padding: 10rem 5% 5rem;">
+    <div class="glass reveal"
+        style="max-width: 450px; width: 100%; margin: 0 auto; padding: 3rem; border-radius: 30px;">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Join the Innovation</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem;">Create your profile for
+            personalized gear insights</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+            style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 0.8rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center; font-size: 0.9rem;">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('register') }}" method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Full Name</label>
+                <input type="text" name="username" placeholder="John Doe" class="glass" required
+                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); color: white; background: transparent;">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" class="glass" required
+                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); color: white; background: transparent;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Password</label>
+                <input type="password" name="password" placeholder="••••••••" class="glass" required
+                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); color: white; background: transparent;">
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; padding: 1rem; margin-bottom: 1.5rem;">Create
+                Account</button>
+
+            <div style="text-align: center; font-size: 0.9rem;">
+                <span style="color: var(--text-muted);">Already have an account?</span>
+                <a href="{{ url_for('login') }}"
+                    style="color: var(--primary-light); text-decoration: none; font-weight: 600;">Sign In</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 10rem; min-height: 80vh;">
+    <div class="section-title reveal">
+        <h1>Your Shopping Cart</h1>
+        <p style="color: var(--text-muted);">Ready to elevate your performance?</p>
+    </div>
+
+    <div class="glass reveal"
+        style="max-width: 1000px; margin: 0 auto; padding: 2rem; border-radius: 30px; border: 1px solid var(--glass-border);">
+        {% if products %}
+        <div id="cart-items">
+            {% for product in products %}
+            <div class="glass"
+                style="display: flex; gap: 2rem; align-items: center; padding: 1.5rem; border-radius: 20px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border);">
+                <div style="width: 100px; height: 100px; border-radius: 15px; overflow: hidden;">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="flex: 1;">
+                    <h3 style="margin-bottom: 0.5rem;">{{ product.name }}</h3>
+                    <div style="color: var(--text-muted);">Quantity: {{ product.quantity }}</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">${{
+                        "%.2f"|format(product.subtotal) }}</div>
+                    <a href="{{ url_for('remove_from_cart', product_id=product.id) }}"
+                        style="color: #ef4444; font-size: 0.9rem; text-decoration: none;">Remove</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div
+            style="margin-top: 3rem; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+            <div>
+                <a href="{{ url_for('products') }}"
+                    style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Continue Shopping</a>
+            </div>
+            <div style="text-align: right;">
+                <div style="color: var(--text-muted); margin-bottom: 0.5rem;">Total Amount</div>
+                <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem;">${{ "%.2f"|format(total) }}
+                </div>
+                <button class="btn btn-primary" style="padding: 1rem 3rem;">Checkout Now</button>
+            </div>
+        </div>
+        {% else %}
+        <div id="cart-container-empty">
+            <div style="text-align: center; padding: 4rem 0;">
+                <i data-lucide="shopping-bag"
+                    style="width: 64px; height: 64px; color: var(--text-muted); margin-bottom: 1.5rem;"></i>
+                <h2 style="margin-bottom: 1rem;">Your cart is empty</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Looks like you haven't added any gear yet.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-primary">Browse Products</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

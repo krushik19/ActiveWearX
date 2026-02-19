@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 10rem;">
+    <div class="section-title reveal">
+        <h1>All Products</h1>
+        <p style="color: var(--text-muted);">Innovated for every discipline</p>
+    </div>
+
+    <div style="display: flex; gap: 3rem; margin-bottom: 3rem;">
+        <!-- Categories Filter -->
+        <div style="flex: 0 0 200px;" class="reveal">
+            <h3 style="margin-bottom: 1.5rem;">Categories</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem;">
+                <li><a href="{{ url_for('products') }}" class="category-filter active" data-id="all">All Items</a></li>
+                {% for category in categories %}
+                <li><a href="#" class="category-filter" data-id="{{ category.id }}">{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div style="flex: 1;">
+            <div id="product-list" class="product-grid">
+                {% for product in products %}
+                <div class="product-card reveal" data-category="{{ product.category_id }}">
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                        style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">{{ product.category.name }}</div>
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
+                        </div>
+                    </a>
+                    <div class="add-to-cart">
+                        <i data-lucide="plus"></i>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div id="no-products" style="display: none; text-align: center; padding: 5rem 0;">
+                <i data-lucide="package-search"
+                    style="width: 60px; height: 60px; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                <h3>No products found in this category.</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .category-filter {
+        text-decoration: none;
+        color: var(--text-muted);
+        transition: var(--transition);
+        font-weight: 500;
+        padding-left: 0;
+    }
+
+    .category-filter.active {
+        color: var(--primary-light);
+        padding-left: 10px;
+        border-left: 2px solid var(--primary-light);
+    }
+
+    .category-filter:hover {
+        color: var(--text-main);
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.category-filter').forEach(link => {
+        link.addEventListener('click', async (e) => {
+            e.preventDefault();
+
+            // UI Update
+            document.querySelectorAll('.category-filter').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+
+            const categoryId = link.getAttribute('data-id');
+            const productList = document.getElementById('product-list');
+            const noProducts = document.getElementById('no-products');
+
+            // Animation out
+            productList.style.opacity = '0';
+
+            // Fetch filtered products
+            const response = await fetch(`/api/products${categoryId !== 'all' ? '?category=' + categoryId : ''}`);
+            const products = await response.json();
+
+            setTimeout(() => {
+                productList.innerHTML = '';
+
+                if (products.length === 0) {
+                    noProducts.style.display = 'block';
+                } else {
+                    noProducts.style.display = 'none';
+                    products.forEach(p => {
+                        const card = `
+                            <div class="product-card" data-category="${p.category_id}">
+                                <a href="/product/${p.id}" style="text-decoration: none; color: inherit;">
+                                    <div class="product-image">
+                                        <img src="${p.image_url}" alt="${p.name}">
+                                    </div>
+                                    <div class="product-info">
+                                        <div class="product-category">${p.category}</div>
+                                        <h3 class="product-name">${p.name}</h3>
+                                        <div class="product-price">$${p.price.toFixed(2)}</div>
+                                    </div>
+                                </a>
+                                <div class="add-to-cart">
+                                    <i data-lucide="plus"></i>
+                                </div>
+                            </div>
+                        `;
+                        productList.innerHTML += card;
+                    });
+                }
+
+                // Animation in
+                productList.style.opacity = '1';
+                lucide.createIcons();
+            }, 300);
+        });
+    });
+</script>
+{% endblock %}

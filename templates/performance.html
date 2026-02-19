@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero"
+    style="background: radial-gradient(circle at center, rgba(79, 70, 229, 0.15) 0%, transparent 70%);">
+    <div class="hero-content">
+        <h1 class="reveal">Performance <span class="highlight">Engineering</span></h1>
+        <p class="reveal">Where data meets fabric. Our performance collection is designed for athletes who demand the
+            absolute best from their gear.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+        <div class="glass reveal" style="padding: 3rem; border-radius: 30px;">
+            <i data-lucide="zap" style="color: var(--accent); width: 48px; height: 48px; margin-bottom: 1.5rem;"></i>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">VaporStrike™ Tech</h3>
+            <p style="color: var(--text-muted);">Advanced moisture-wicking technology that pulls sweat away from the
+                body 50% faster than traditional polyester.</p>
+        </div>
+        <div class="glass reveal" style="padding: 3rem; border-radius: 30px;">
+            <i data-lucide="wind" style="color: var(--accent); width: 48px; height: 48px; margin-bottom: 1.5rem;"></i>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">AeroFlow Ventilation</h3>
+            <p style="color: var(--text-muted);">Strategically placed laser-cut perforations for maximum airflow in
+                high-heat zones.</p>
+        </div>
+        <div class="glass reveal" style="padding: 3rem; border-radius: 30px;">
+            <i data-lucide="shield" style="color: var(--accent); width: 48px; height: 48px; margin-bottom: 1.5rem;"></i>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">TitanWeave™ Durability</h3>
+            <p style="color: var(--text-muted);">High-tensile strength fibers reinforced at stress points to withstand
+                the most intense training sessions.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title reveal">
+        <h2>Shop Performance Gear</h2>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card reveal">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                style="text-decoration: none; color: inherit;">
+                <div class="product-image">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{ product.category.name }}</div>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
+                </div>
+            </a>
+            <div class="add-to-cart">
+                <i data-lucide="plus"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 4rem;">
+        <a href="{{ url_for('products', category=2) }}" class="btn btn-primary">View Full Training Collection</a>
+    </div>
+</section>
+{% endblock %}
